@@ -1,0 +1,45 @@
+{
+  "name": "ai-ollama",
+  "version": "0.1.0",
+  "description": "Ollama detection, installation, configuration, model recommendations, downloading, updating, removal and inference.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "ollama",
+    "llm",
+    "ai"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IT-Kamianets/ai-ollama.itkamianets.com.git"
+  },
+  "bugs": {
+    "url": "https://github.com/IT-Kamianets/ai-ollama.itkamianets.com/issues"
+  },
+  "homepage": "https://github.com/IT-Kamianets/ai-ollama.itkamianets.com#readme",
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  }
+}
