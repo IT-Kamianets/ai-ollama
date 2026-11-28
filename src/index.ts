@@ -1,9 +1,22 @@
 /**
- * ai-ollama: Local models through Ollama: detect, install, configure, recommend, download, update, remove and run models.
- *
- * Part of the IT Kamianets AI Framework (AI ITKP), https://ai.itkamianets.com/packages/ai-ollama
- * The repository is initialized; the planned API in README.md is not written yet.
+ * ai-ollama: local models through Ollama for the IT Kamianets AI Framework (AI ITKP).
+ * https://ai.itkamianets.com/packages/ai-ollama
  */
+
+export { ollama, toOllamaMessages, type OllamaOptions } from './provider.js';
+export { detectOllama, installOllama, installPlan, startOllama, type OllamaStatus, type InstallPlan, type Runner } from './setup.js';
+export {
+	listModels,
+	pullModel,
+	removeModel,
+	recommendModels,
+	MODEL_CATALOG,
+	type LocalModel,
+	type PullProgress,
+	type CatalogModel,
+	type Recommendation,
+} from './models.js';
+export { resolveHost, DEFAULT_HOST, OllamaError } from './client.js';
 
 /** The npm name of this package. */
 export const packageName = 'ai-ollama';

@@ -1,6 +1,6 @@
 {
   "name": "ai-ollama",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Local models through Ollama: detect, install, configure, recommend, download, update, remove and run models.",
   "license": "MIT",
   "type": "module",
@@ -46,10 +46,16 @@
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
     "build": "npm run clean && tsc -p tsconfig.json",
     "test": "npm run build && node --test \"test/**/*.test.js\"",
-    "prepublishOnly": "npm test"
+    "prepublishOnly": "npm test",
+    "prepare": "npm run build"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "ai-core": "github:IT-Kamianets/ai-core"
   }
 }

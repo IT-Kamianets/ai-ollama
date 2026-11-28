@@ -1,41 +1,77 @@
 # ai-ollama
 
-Local models through Ollama: detect, install, configure, recommend, download, update, remove and run models.
+Local models through [Ollama](https://ollama.com) for the
+[IT Kamianets AI Framework](https://ai.itkamianets.com) (AI ITKP): detect, install, recommend,
+download, update, remove and run models. Layer **Providers**.
 
-Part of the [IT Kamianets AI Framework](https://ai.itkamianets.com) (AI ITKP), layer **Providers**.
-Package page: https://ai.itkamianets.com/packages/ai-ollama
+> Status: **0.1.0**. The provider (streaming chat with tool calls), detection, model recommendations,
+> download with progress, removal, installation and first-run setup work and are tested against a fake
+> Ollama server. Not yet tried against a real Ollama install. Not published to npm.
 
-> Status: **initialized**. The repository, build, tests and CI are set up; the API below is planned
-> and not written yet. Names and APIs may still change. Not published to npm yet.
+Ollama runs open models on the user's own computer, so an agent works offline and the user's data stays
+there. No SDK: the package talks to the Ollama REST API with the built-in `fetch`.
 
-Ollama runs open models on the user's own computer, so an agent works offline and the user's data stays there. `ai-ollama` finds Ollama or installs it when the user agrees, recommends a model that fits the CPU, GPU, RAM and disk that `ai-core` detects, downloads and updates it, and implements the `ai-core` provider interface for inference.
+## Install
 
-## Planned API
+Not on npm yet. Depend on the repository:
+
+```bash
+npm install github:IT-Kamianets/ai-ollama
+```
+
+Requires Node.js 24, [`ai-core`](https://github.com/IT-Kamianets/ai-core), and Ollama on the agent host
+(the setup can install it when the user agrees).
+
+## Use it
+
+```ts
+import { createAgent } from 'ai-core';
+import { ollama } from 'ai-ollama';
+
+const provider = ollama({ model: 'auto' });
+const agent = createAgent({ name: 'my-agent', provider });
+
+await provider.setup?.({
+	confirm: async (question) => askTheUser(question), // never install or download without a yes
+	info: console.log,
+	progress: (label, percent) => console.log(`${label}: ${percent}%`),
+});
+await agent.chat();
+```
+
+With `model: 'auto'` (the default) the provider uses the best downloaded model that fits this computer;
+`setup` finds or installs Ollama, starts it, and downloads a recommended model, asking before each step.
+
+## API
 
 | API | What it does |
 |---|---|
-| `ollama(options)` | The provider to pass to `createAgent`: model name or `'auto'`, host and options. |
-| `detectOllama()` | Whether Ollama is installed and running, and its version. |
-| `installOllama()` | Installs Ollama for this OS. Call it only after the user agrees. |
-| `recommendModels(system)` | Models that fit this computer, best first. |
-| `pullModel(name, onProgress) / removeModel(name)` | Downloads or updates a model with progress, or removes it. |
+| `ollama(options)` | The provider for `createAgent`. Options: `model` (a name or `'auto'`), `purpose` (`'general'` or `'code'`, for `'auto'`), `host`, `options` (such as `temperature`, `num_ctx`), `keepAlive`, `think`. |
+| `provider.setup(io)` | First run: install, start, download, each after `io.confirm`. |
+| `detectOllama()` | `{ installed, running, version, host }`. |
+| `installOllama()` / `installPlan()` | Installs Ollama: `winget` on Windows, Homebrew on macOS, the official script on Linux. Only after the user agrees. |
+| `startOllama()` | Starts `ollama serve` in the background and waits until it answers. |
+| `recommendModels(system, { purpose })` | Models from `MODEL_CATALOG` that fit, best first, with where they run (GPU, unified memory, CPU) and why. Takes `detectSystem()` from `ai-core`. |
+| `listModels()` | The downloaded models. |
+| `pullModel(name, onProgress)` | Downloads or updates a model; progress is `{ status, percent, completedBytes, totalBytes }` over all layers. |
+| `removeModel(name)` | Removes a downloaded model. |
 
-## Depends on / used by
+The server address is the `host` option, then `OLLAMA_HOST`, then `http://127.0.0.1:11434`.
 
-- Depends on: `ai-core`
-- Used by: `ai-constructor-cli`
+## How models are recommended
+
+A model fits when its size plus 20% fits in 90% of the video memory (NVIDIA through `nvidia-smi`), in 60%
+of the RAM on Apple silicon (unified memory), or, slower, in half of the RAM on the CPU; and the disk has
+room for it. Models that run on the GPU come first, then by quality. `MODEL_CATALOG` lists open models
+with tool calling (Qwen 3, Llama 3.2, gpt-oss, Qwen 3 Coder) and their rough sizes; update it as better
+models appear.
 
 ## Development
 
-Node.js 24 LTS, TypeScript, ESM only.
-
 ```bash
 npm install
-npm test      # builds to dist/ and runs node --test
+npm test   # builds and runs node --test against a fake Ollama server (test/fake-ollama.js)
 ```
-
-To work on it next to an agent, clone it, `npm link` it and link it in the agent
-(see [Build an agent](https://ai.itkamianets.com/docs/build-an-agent)).
 
 ## License
 

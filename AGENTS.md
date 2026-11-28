@@ -10,15 +10,25 @@ The framework documentation is the source of truth for what this package does:
 - Architecture: https://ai.itkamianets.com/docs/architecture
 - Security: https://ai.itkamianets.com/docs/security
 
-Status: initialized. `src/index.ts` only exports `packageName`; the planned API is in `README.md`.
+Status: 0.1.0. Provider, detection, recommendations, pull, remove, install and setup work, tested
+against a fake Ollama server (`test/fake-ollama.js`). Not yet tried against a real Ollama.
+
+## Source map
+
+| File | What it holds |
+|---|---|
+| `src/provider.ts` | `ollama()`: the provider (chat with tools over `/api/chat`), `'auto'` model choice, `setup`; `toOllamaMessages`. |
+| `src/models.ts` | `listModels`, `pullModel`, `removeModel`, `MODEL_CATALOG`, `recommendModels`. |
+| `src/setup.ts` | `detectOllama`, `installPlan`, `installOllama`, `startOllama`. |
+| `src/client.ts` | The REST client on `fetch`: host resolution, errors, NDJSON streams. |
 
 ## Stack and commands
 
 - Node.js 24 LTS, TypeScript 7, ESM only, as few runtime dependencies as possible.
 - `npm test` builds `src/` to `dist/` and runs `node --test` on `test/**/*.test.js`. Tests import from `dist/`.
 - CI (`.github/workflows/ci.yml`) runs `npm test` on every push to `master` and on pull requests.
-- Release: set `version` in `package.json`, push an annotated tag `vX.Y.Z`, create a GitHub release with
-  notes. `.github/workflows/publish.yml` publishes to npm with provenance when the `NPM_TOKEN` secret exists.
+- Do not publish, tag or create releases: the owner releases. `ai-core` comes from `github:IT-Kamianets/ai-core`.
+- Check Ollama API details in the current Ollama docs (`docs/api.md` in the Ollama repository) before changing the client.
 
 ## Framework rules
 
@@ -34,13 +44,13 @@ Status: initialized. `src/index.ts` only exports `packageName`; the planned API 
 - Never install Ollama or download a model without the user's consent.
 - Implement inference only through the `ai-core` provider interface (`defineProvider`).
 - Use `detectSystem()` from `ai-core` for hardware info instead of detecting it again.
+- Tool names go to Ollama encoded (`encodeToolName`) and come back decoded.
+- Keep `MODEL_CATALOG` current: open models with tool calling, rough download sizes, a quality rank.
 
 ## Next steps
 
-- Provider for chat and tool calls against a running Ollama.
-- Detection and status (`detectOllama`).
-- Model recommendations by RAM, video memory, free disk and tool support.
-- Download, update and remove with progress; installation on Windows, macOS and Linux.
+- Try the provider and setup against a real Ollama on Windows, macOS and Linux.
+- Read model capabilities from `/api/show` to warn when a chosen model has no tool support.
 
 ## Writing and commits
 
