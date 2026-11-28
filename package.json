@@ -1,7 +1,7 @@
 {
   "name": "ai-ollama",
-  "version": "0.1.0",
-  "description": "Ollama detection, installation, configuration, model recommendations, downloading, updating, removal and inference.",
+  "version": "0.0.0",
+  "description": "Local models through Ollama: detect, install, configure, recommend, download, update, remove and run models.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -12,34 +12,44 @@
       "import": "./dist/index.js"
     }
   },
+  "sideEffects": false,
   "files": [
     "dist",
     "README.md",
     "LICENSE"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
-  "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
-    "prepublishOnly": "npm run build"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IT-Kamianets/ai-ollama.git"
+  },
+  "homepage": "https://ai.itkamianets.com/packages/ai-ollama",
+  "bugs": {
+    "url": "https://github.com/IT-Kamianets/ai-ollama/issues"
   },
   "keywords": [
     "ollama",
     "llm",
-    "ai"
+    "local",
+    "agent",
+    "ai",
+    "itkamianets",
+    "ai-itkp"
   ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/IT-Kamianets/ai-ollama.itkamianets.com.git"
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
-  "bugs": {
-    "url": "https://github.com/IT-Kamianets/ai-ollama.itkamianets.com/issues"
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"test/**/*.test.js\"",
+    "prepublishOnly": "npm test"
   },
-  "homepage": "https://github.com/IT-Kamianets/ai-ollama.itkamianets.com#readme",
   "devDependencies": {
-    "typescript": "^5.6.0",
-    "@types/node": "^22.0.0"
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2"
   }
 }
