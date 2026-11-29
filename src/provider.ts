@@ -1,4 +1,4 @@
-import { decodeToolName, defineProvider, detectSystem, encodeToolName, newId, type Message, type Provider, type SetupIO, type SystemInfo } from 'ai-core';
+import { decodeToolName, defineProvider, detectSystem, encodeToolName, newId, type Message, type Provider, type SetupIO, type SystemInfo } from '@wawjs/ai-core';
 import { client, type ClientOptions } from './client.js';
 import { listModels, pullModel, recommendModels, type LocalModel } from './models.js';
 import { detectOllama, installOllama, installPlan, startOllama } from './setup.js';

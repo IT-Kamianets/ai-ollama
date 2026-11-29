@@ -1,4 +1,4 @@
-import type { SystemInfo } from 'ai-core';
+import type { SystemInfo } from '@wawjs/ai-core';
 import { client, type ClientOptions } from './client.js';
 
 export interface LocalModel {

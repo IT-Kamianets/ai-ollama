@@ -16,17 +16,17 @@ there. No SDK: the package talks to the Ollama REST API with the built-in `fetch
 Not on npm yet. Depend on the repository:
 
 ```bash
-npm install github:IT-Kamianets/ai-ollama
+npm install @wawjs/ai-ollama
 ```
 
-Requires Node.js 24, [`ai-core`](https://github.com/IT-Kamianets/ai-core), and Ollama on the agent host
+Requires Node.js 24, [`@wawjs/ai-core`](https://github.com/IT-Kamianets/ai-core), and Ollama on the agent host
 (the setup can install it when the user agrees).
 
 ## Use it
 
 ```ts
-import { createAgent } from 'ai-core';
-import { ollama } from 'ai-ollama';
+import { createAgent } from '@wawjs/ai-core';
+import { ollama } from '@wawjs/ai-ollama';
 
 const provider = ollama({ model: 'auto' });
 const agent = createAgent({ name: 'my-agent', provider });

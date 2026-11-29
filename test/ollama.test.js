@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
-import { createAgent, defineTool } from 'ai-core';
+import { createAgent, defineTool } from '@wawjs/ai-core';
 import {
 	ollama,
 	toOllamaMessages,
@@ -20,7 +20,7 @@ import { fakeOllama, machine } from './fake-ollama.js';
 const line = (content, extra = {}) => ({ model: 'qwen3:8b', message: { role: 'assistant', content, ...extra }, done: false });
 const done = { model: 'qwen3:8b', message: { role: 'assistant', content: '' }, done: true, done_reason: 'stop', prompt_eval_count: 120, eval_count: 9 };
 
-test('the entry point exports the package name', () => assert.equal(packageName, 'ai-ollama'));
+test('the entry point exports the package name', () => assert.equal(packageName, '@wawjs/ai-ollama'));
 
 test('resolveHost: option, OLLAMA_HOST, default', () => {
 	assert.equal(resolveHost('http://box:11434/'), 'http://box:11434');

@@ -19,4 +19,4 @@ export {
 export { resolveHost, DEFAULT_HOST, OllamaError } from './client.js';
 
 /** The npm name of this package. */
-export const packageName = 'ai-ollama';
+export const packageName = '@wawjs/ai-ollama';
