@@ -67,6 +67,11 @@ export function ollama(options: OllamaOptions = {}): Provider {
 		name: 'ollama',
 		model: requested,
 
+		/** The models downloaded on the Ollama server. */
+		async models() {
+			return (await listModels(options)).map((m) => ({ id: m.name, sizeBytes: m.sizeBytes }));
+		},
+
 		async *chat({ system, messages, tools, model, signal }) {
 			let name = model && model !== 'auto' ? model : resolved;
 			if (!name) {

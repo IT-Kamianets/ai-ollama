@@ -10,7 +10,7 @@ The framework documentation is the source of truth for what this package does:
 - Architecture: https://ai.itkamianets.com/docs/architecture
 - Security: https://ai.itkamianets.com/docs/security
 
-Status: 0.1.1 (on npm as `@wawjs/ai-ollama`). Provider, detection, recommendations, pull, remove, install and setup work, tested
+Status: 0.1.2 (on npm as `@wawjs/ai-ollama`; 0.1.2 lists the downloaded models through the provider's `models()`). Provider, detection, recommendations, pull, remove, install and setup work, tested
 against a fake Ollama server (`test/fake-ollama.js`). Not yet tried against a real Ollama.
 
 ## Source map
