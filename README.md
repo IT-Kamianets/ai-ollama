@@ -4,16 +4,15 @@ Local models through [Ollama](https://ollama.com) for the
 [IT Kamianets AI Framework](https://ai.itkamianets.com) (AI ITKP): detect, install, recommend,
 download, update, remove and run models. Layer **Providers**.
 
-> Status: **0.1.0**. The provider (streaming chat with tool calls), detection, model recommendations,
+> Status: **0.1.1**, on npm as `@wawjs/ai-ollama`. The provider (streaming chat with tool calls), detection, model recommendations,
 > download with progress, removal, installation and first-run setup work and are tested against a fake
-> Ollama server. Not yet tried against a real Ollama install. Not published to npm.
+> Ollama server. Not yet tried against a real Ollama install.
 
 Ollama runs open models on the user's own computer, so an agent works offline and the user's data stays
 there. No SDK: the package talks to the Ollama REST API with the built-in `fetch`.
 
 ## Install
 
-Not on npm yet. Depend on the repository:
 
 ```bash
 npm install @wawjs/ai-ollama
