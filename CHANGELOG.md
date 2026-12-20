@@ -1,5 +1,11 @@
 # @wawjs/ai-ollama
 
+## 0.1.4
+
+### Patch Changes
+
+- [#3](https://github.com/IT-Kamianets/ai-ollama/pull/3) [`6853ea2`](https://github.com/IT-Kamianets/ai-ollama/commit/6853ea23bbe789f80b41e13271577443a5b2a8bf) Thanks [@CrackerakiUA](https://github.com/CrackerakiUA)! - Dependencies are pinned to exact versions (the versions this release was tested with), so every install of a given version gets the same tree.
+
 ## 0.1.3
 
 ### Patch Changes
