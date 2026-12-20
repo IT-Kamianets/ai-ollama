@@ -1,5 +1,11 @@
 # @wawjs/ai-ollama
 
+## 0.1.5
+
+### Patch Changes
+
+- [#5](https://github.com/IT-Kamianets/ai-ollama/pull/5) [`b9dc2d0`](https://github.com/IT-Kamianets/ai-ollama/commit/b9dc2d03e482262b5af3703875e65f5ffb63a2a7) Thanks [@CrackerakiUA](https://github.com/CrackerakiUA)! - Uses `@wawjs/ai-core` 0.5.0, so an agent installs one copy of ai-core and tools get the turn's approver (`context.approve`).
+
 ## 0.1.4
 
 ### Patch Changes
