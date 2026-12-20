@@ -1,6 +1,6 @@
 {
   "name": "@wawjs/ai-ollama",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Local models through Ollama: detect, install, configure, recommend, download, update, remove and run models.",
   "license": "MIT",
   "type": "module",
